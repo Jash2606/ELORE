@@ -1,0 +1,15 @@
+[
+  {"id": "q_rel23", "text": "Why was release 2.3 delayed?", "channel": "#releases", "asker": "pm_kira", "is_held_out": false},
+  {"id": "q_rel31", "text": "Why was release 3.1 delayed?", "channel": "#releases", "asker": "pm_jack", "is_held_out": true},
+  {"id": "q_rel19", "text": "Why was release 1.9 delayed?", "channel": "#releases", "asker": "marco", "is_held_out": false},
+  {"id": "q_inc101", "text": "What caused the INC-101 payments outage?", "channel": "#incidents", "asker": "hugo", "is_held_out": false},
+  {"id": "q_inc103", "text": "What caused the INC-103 login failures?", "channel": "#incidents", "asker": "ivy", "is_held_out": false},
+  {"id": "q_own_ranking", "text": "Who owns the ranking service?", "channel": "#engineering", "asker": "grace", "is_held_out": false},
+  {"id": "q_own_identity", "text": "Who owns the identity service?", "channel": "#engineering", "asker": "bob", "is_held_out": false},
+  {"id": "q_dep_checkout", "text": "What does the checkout service depend on?", "channel": "#engineering", "asker": "jack", "is_held_out": false},
+  {"id": "q_dep_search", "text": "What does the search service depend on?", "channel": "#engineering", "asker": "li", "is_held_out": false},
+  {"id": "q_dec_backoff", "text": "Why did we choose capped backoff retries?", "channel": "#architecture", "asker": "alice", "is_held_out": false},
+  {"id": "q_dec_ledger", "text": "Why did we choose a separate ledger?", "channel": "#architecture", "asker": "arch_sam", "is_held_out": false},
+  {"id": "q_proj_atlas", "text": "What is blocking project atlas?", "channel": "#leadership", "asker": "dana", "is_held_out": false},
+  {"id": "q_proj_ledger2", "text": "What is blocking project ledger 2.0?", "channel": "#leadership", "asker": "marco", "is_held_out": false}
+]

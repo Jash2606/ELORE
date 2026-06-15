@@ -1,0 +1,227 @@
+[
+  {
+    "id": "src_wiki_ownership",
+    "source_type": "wiki",
+    "title": "Service ownership registry",
+    "chunks": [
+      {"id": "wiki_own_payments_1", "text": "The payments service and the ledger service are owned by Alice Chen, tech lead on the Payments team. Alice is accountable for payment capture and the double-entry ledger.", "entity_refs": ["service:payments-api", "service:ledger-service", "person:alice", "team:payments"]},
+      {"id": "wiki_own_ranking_1", "text": "The ranking service is owned by Gita Rao on the Search team. Gita maintains the ML ranking models; note this is distinct from the search-api service itself.", "entity_refs": ["service:ranking-service", "person:gita", "team:search"]},
+      {"id": "wiki_own_search_1", "text": "The search service (search-api) is owned by Fin Lund, the Search team tech lead, who also owns the indexer.", "entity_refs": ["service:search-api", "service:indexer", "person:fin", "team:search"]},
+      {"id": "wiki_own_checkout_1", "text": "The checkout service is owned by Grace Kim, engineering manager of the Checkout team.", "entity_refs": ["service:checkout-api", "person:grace", "team:checkout"]},
+      {"id": "wiki_own_identity_1", "text": "The identity service is owned by Carol Diaz on the Identity team. Carol is also the designated code-signing owner for release artifacts.", "entity_refs": ["service:identity-api", "person:carol", "team:identity"]}
+    ]
+  },
+  {
+    "id": "src_wiki_deps",
+    "source_type": "wiki",
+    "title": "Service dependency map",
+    "chunks": [
+      {"id": "wiki_deps_checkout_1", "text": "Checkout depends on the payments and identity services. Payments depends on the ledger and identity services; the ledger depends on the primary postgres database. Identity depends on the session store, which depends on redis.", "entity_refs": ["service:checkout-api", "service:payments-api", "service:identity-api", "service:ledger-service", "service:postgres-primary", "service:session-store", "service:redis-cache"]},
+      {"id": "wiki_deps_search_1", "text": "Search depends on the indexer and the ranking service. The indexer depends on the events bus. Ranking depends on the warehouse, which also depends on the events bus.", "entity_refs": ["service:search-api", "service:indexer", "service:ranking-service", "service:events-bus", "service:warehouse"]}
+    ]
+  },
+
+  {
+    "id": "src_slack_rel23",
+    "source_type": "slack",
+    "title": "#releases — Release 2.3 delay thread",
+    "chunks": [
+      {"id": "slack_rel23_1", "text": "Release 2.3 is delayed again and still shows blocked on MER-088. Does anyone know what is holding up the 2.3 ship date?", "entity_refs": ["release:2.3", "ticket:MER-088"]}
+    ]
+  },
+  {
+    "id": "src_jira_mer088",
+    "source_type": "jira",
+    "title": "MER-088 — Release 2.3 blocked",
+    "chunks": [
+      {"id": "jira_mer088_1", "text": "MER-088: Release 2.3 is blocked. Status Blocked, owner Alice. Deployment cannot proceed; the team is waiting on the build deploy gate to clear before 2.3 can ship.", "entity_refs": ["ticket:MER-088", "release:2.3", "person:alice"]}
+    ]
+  },
+  {
+    "id": "src_ci_23",
+    "source_type": "ci_logs",
+    "title": "CI deploy gate log (build for 2.3)",
+    "chunks": [
+      {"id": "ci_23_1", "text": "Pipeline deploy gate HELD. The gate auto-blocked the production rollout because an active change-freeze window was in effect. No production rollouts are permitted while the freeze is active.", "entity_refs": ["freeze:FC-22"]}
+    ]
+  },
+  {
+    "id": "src_freeze_fc22",
+    "source_type": "freeze_calendar",
+    "title": "Change-freeze FC-22",
+    "chunks": [
+      {"id": "freeze_fc22_1", "text": "Change-freeze FC-22 is a company-wide production freeze declared by release engineering for the mid-November financial-close window. All rollouts are paused until the freeze is formally lifted.", "entity_refs": ["freeze:FC-22", "decision:adr-006"]}
+    ]
+  },
+
+  {
+    "id": "src_slack_rel31",
+    "source_type": "slack",
+    "title": "#releases — Release 3.1 delay thread",
+    "chunks": [
+      {"id": "slack_rel31_1", "text": "Release 3.1 is delayed and marked blocked on MER-141. Why is 3.1 not shipping yet?", "entity_refs": ["release:3.1", "ticket:MER-141"]}
+    ]
+  },
+  {
+    "id": "src_jira_mer141",
+    "source_type": "jira",
+    "title": "MER-141 — Release 3.1 blocked",
+    "chunks": [
+      {"id": "jira_mer141_1", "text": "MER-141: Release 3.1 is blocked. Status Blocked. The build cannot be signed, so 3.1 cannot ship until signing completes.", "entity_refs": ["ticket:MER-141", "release:3.1"]}
+    ]
+  },
+  {
+    "id": "src_ci_31",
+    "source_type": "ci_logs",
+    "title": "CI deploy gate log (build for 3.1)",
+    "chunks": [
+      {"id": "ci_31_1", "text": "Pipeline gate HELD. The code-signing step failed: the assigned signing owner, Carol, is on leave and no backup signer was configured, so the artifact could not be signed.", "entity_refs": ["person:carol"]}
+    ]
+  },
+
+  {
+    "id": "src_jira_mer052",
+    "source_type": "jira",
+    "title": "MER-052 — Release 1.9 blocked",
+    "chunks": [
+      {"id": "jira_mer052_1", "text": "MER-052: Release 1.9 (Ledger 2.0 GA) is blocked. Status Blocked, pending an external sign-off before it can ship.", "entity_refs": ["ticket:MER-052", "release:1.9"]}
+    ]
+  },
+  {
+    "id": "src_rel19_notes",
+    "source_type": "release_notes",
+    "title": "Release 1.9 notes",
+    "chunks": [
+      {"id": "rel19_notes_1", "text": "Ledger 2.0 GA is HELD pending the security-review approval gate required for C1 services. Approver: Priya. Status: not granted. Until the security review is approved the release cannot proceed.", "entity_refs": ["release:1.9", "gate:secrev", "person:priya", "decision:adr-009"]}
+    ]
+  },
+  {
+    "id": "src_jira_mer203",
+    "source_type": "jira",
+    "title": "MER-203 — Release 4.0 blocked",
+    "chunks": [
+      {"id": "jira_mer203_1", "text": "MER-203: Release 4.0 (search relevance) is blocked. Status Blocked, waiting on an upstream platform component.", "entity_refs": ["ticket:MER-203", "release:4.0"]}
+    ]
+  },
+  {
+    "id": "src_rel40",
+    "source_type": "release_notes",
+    "title": "Release 4.0 notes",
+    "chunks": [
+      {"id": "rel40_dep_1", "text": "Release 4.0 depends on the events bus mirroring upgrade, which is not yet generally available. The release is held until that dependency reaches GA.", "entity_refs": ["release:4.0", "service:events-bus"]}
+    ]
+  },
+  {
+    "id": "src_jira_mer119",
+    "source_type": "jira",
+    "title": "MER-119 — Release 2.7 blocked",
+    "chunks": [
+      {"id": "jira_mer119_1", "text": "MER-119: Release 2.7 (checkout performance) is blocked. Status Blocked. A test in the suite keeps flaking, which the team initially blamed.", "entity_refs": ["ticket:MER-119", "release:2.7"]}
+    ]
+  },
+  {
+    "id": "src_rel27",
+    "source_type": "release_notes",
+    "title": "Release 2.7 notes",
+    "chunks": [
+      {"id": "rel27_perf_1", "text": "Release 2.7 is held by the performance-regression gate. Investigation showed the flaky test was masking a real latency regression; the perf gate is the true blocker, not the flake.", "entity_refs": ["release:2.7", "gate:perf"]}
+    ]
+  },
+
+  {
+    "id": "src_jira_inc101",
+    "source_type": "jira",
+    "title": "MER-101 — INC-101 postmortem ticket",
+    "chunks": [
+      {"id": "jira_inc101_1", "text": "INC-101 postmortem (MER-101): the payments API returned 500 errors for about twenty minutes. The errors began immediately after a deploy.", "entity_refs": ["incident:INC-101", "ticket:MER-101", "service:payments-api"]}
+    ]
+  },
+  {
+    "id": "src_commit_c9a1",
+    "source_type": "commit",
+    "title": "payments repo — commit c9a1",
+    "chunks": [
+      {"id": "commit_c9a1_1", "text": "commit c9a1 (payments): simplify the retry path and remove a redundant null guard. This introduced a null dereference that crashes worker processes under load.", "entity_refs": ["commit:c9a1", "ticket:MER-101", "service:payments-api"]}
+    ]
+  },
+  {
+    "id": "src_jira_inc102",
+    "source_type": "jira",
+    "title": "MER-102 — INC-102 postmortem ticket",
+    "chunks": [
+      {"id": "jira_inc102_1", "text": "INC-102 postmortem (MER-102): checkout latency spiked sharply. The spike started shortly after a configuration rollout.", "entity_refs": ["incident:INC-102", "ticket:MER-102", "service:checkout-api"]}
+    ]
+  },
+  {
+    "id": "src_commit_cfg7",
+    "source_type": "commit",
+    "title": "platform repo — commit cfg7",
+    "chunks": [
+      {"id": "commit_cfg7_1", "text": "commit cfg7 (platform): lower the redis cache TTL and remove jitter. This change triggered a cache eviction storm that cascaded into checkout latency.", "entity_refs": ["commit:cfg7", "ticket:MER-102", "service:redis-cache"]}
+    ]
+  },
+  {
+    "id": "src_jira_inc103",
+    "source_type": "jira",
+    "title": "MER-103 — INC-103 ticket",
+    "chunks": [
+      {"id": "jira_inc103_1", "text": "INC-103 (MER-103): login failures spiked on the identity service. Users could not authenticate.", "entity_refs": ["incident:INC-103", "ticket:MER-103", "service:identity-api"]}
+    ]
+  },
+  {
+    "id": "src_pm_inc103",
+    "source_type": "wiki",
+    "title": "INC-103 postmortem",
+    "chunks": [
+      {"id": "pm_inc103_1", "text": "Root cause analysis: the session-store TLS certificate had expired, so the identity service could not establish a mutual-TLS connection to its session-store dependency. The cert-rotation runbook was stale.", "entity_refs": ["cert:sess-tls", "service:session-store", "service:identity-api"]}
+    ]
+  },
+  {
+    "id": "src_jira_inc104",
+    "source_type": "jira",
+    "title": "MER-104 — INC-104 ticket",
+    "chunks": [
+      {"id": "jira_inc104_1", "text": "INC-104 (MER-104): search returned stale results for several hours. Newly indexed items were missing.", "entity_refs": ["incident:INC-104", "ticket:MER-104", "service:search-api"]}
+    ]
+  },
+  {
+    "id": "src_pm_inc104",
+    "source_type": "wiki",
+    "title": "INC-104 postmortem",
+    "chunks": [
+      {"id": "pm_inc104_1", "text": "Root cause analysis: a kafka partition rebalance caused sustained consumer lag in the indexer, so the events bus backlog was not drained and search results went stale.", "entity_refs": ["event:kafka-rebalance", "service:indexer", "service:events-bus"]}
+    ]
+  },
+
+  {
+    "id": "src_wiki_adr",
+    "source_type": "wiki",
+    "title": "Architecture Decision Records",
+    "chunks": [
+      {"id": "wiki_adr002_1", "text": "ADR-002 separate ledger: we built a separate ledger service rather than embedding ledger state in payments. Rationale: auditability and PCI isolation of money state. Alternative considered: embed in payments (rejected).", "entity_refs": ["decision:adr-002", "service:ledger-service"]},
+      {"id": "wiki_adr003_1", "text": "ADR-003 capped backoff retries: the payments retry policy uses capped exponential backoff. Rationale: avoid retry storms during partial outages while keeping latency bounded. Alternative: fixed retry (rejected).", "entity_refs": ["decision:adr-003", "service:payments-api"]},
+      {"id": "wiki_adr004_1", "text": "ADR-004 jwt and redis sessions: identity uses JWTs with short-lived sessions stored in redis. Rationale: stateless edge with fast revocation. Alternative: server-side sessions only (rejected).", "entity_refs": ["decision:adr-004", "service:identity-api"]},
+      {"id": "wiki_adr006_1", "text": "ADR-006 change freeze policy: a change freeze is enforced during financial close to protect month-end invoicing runs. Freezes are declared in leadership and enforced by the CI deploy gate.", "entity_refs": ["decision:adr-006", "freeze:FC-22"]},
+      {"id": "wiki_adr009_1", "text": "ADR-009 security review gate: all C1 services require a security review approval before GA. Rationale: compliance sign-off before money-path code ships.", "entity_refs": ["decision:adr-009", "gate:secrev"]}
+    ]
+  },
+
+  {
+    "id": "src_proj_atlas",
+    "source_type": "project",
+    "title": "Project Atlas plan",
+    "chunks": [
+      {"id": "proj_atlas_1", "text": "Project Atlas (multi-region) milestone M2 region cutover has slipped. The cutover milestone is blocked on MER-160.", "entity_refs": ["project:atlas", "ticket:MER-160"]},
+      {"id": "proj_atlas_blocker_1", "text": "MER-160: the region cutover cannot start because infrastructure capacity for events-bus mirroring has not been provisioned. This capacity gap is the real blocker, not the milestone date.", "entity_refs": ["ticket:MER-160", "infra:capacity"]}
+    ]
+  },
+  {
+    "id": "src_proj_ledger2",
+    "source_type": "project",
+    "title": "Project Ledger 2.0 plan",
+    "chunks": [
+      {"id": "proj_ledger2_1", "text": "Project Ledger 2.0 GA milestone is stalled, tracked on MER-052b.", "entity_refs": ["project:ledger2", "ticket:MER-052b"]},
+      {"id": "proj_ledger2_blocker_1", "text": "MER-052b: Ledger 2.0 GA is blocked on the security-review approval gate — the same compliance sign-off that holds release 1.9. Until security review approves, the project cannot GA.", "entity_refs": ["ticket:MER-052b", "gate:secrev"]}
+    ]
+  }
+]

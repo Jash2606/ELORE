@@ -1,0 +1,106 @@
+[
+  {
+    "question_id": "q_rel23",
+    "text": "Release 2.3 was delayed because an active company-wide change-freeze window (FC-22) auto-blocked the production deploy gate. The MER-088 'blocked' label and the held build gate were downstream symptoms; the freeze window was the earliest blocking cause.",
+    "expert_evidence_set": ["src_slack_rel23", "src_jira_mer088", "src_ci_23", "src_freeze_fc22"],
+    "true_root_cause": "freeze:FC-22",
+    "expert_reasoning": "Trace the blocked ticket to the held deploy gate, and the gate to the change-freeze calendar. The earliest cause in time is the freeze window.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_rel31",
+    "text": "Release 3.1 was delayed because the code-signing owner (Carol) was unavailable and no backup signer was configured, so the build could not be signed. There was no change-freeze involved; the blocked ticket was a symptom of the missing signer.",
+    "expert_evidence_set": ["src_slack_rel31", "src_jira_mer141", "src_ci_31"],
+    "true_root_cause": "person:carol",
+    "expert_reasoning": "Trace the blocked ticket to the failed signing step, and the signing failure to the unavailable signing owner. The earliest cause is the missing owner — a DIFFERENT cause from the 2.3 freeze.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_rel19",
+    "text": "Release 1.9 (Ledger 2.0 GA) was delayed because the required security-review approval gate was not granted. The blocked ticket was a symptom; the unmet compliance approval was the earliest blocking cause.",
+    "expert_evidence_set": ["src_jira_mer052", "src_rel19_notes"],
+    "true_root_cause": "gate:secrev",
+    "expert_reasoning": "Trace the block to the release notes; the GA is held pending the security-review approval gate (ADR-009).",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_inc101",
+    "text": "The INC-101 payments outage was caused by commit c9a1, which removed a null guard in the retry path and introduced a null dereference that crashed workers under load. The payments 500s were the symptom.",
+    "expert_evidence_set": ["src_jira_inc101", "src_commit_c9a1"],
+    "true_root_cause": "commit:c9a1",
+    "expert_reasoning": "The 500s began right after the deploy; trace the postmortem ticket to the offending commit.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_inc103",
+    "text": "The INC-103 login failures were caused by an expired TLS certificate on the session-store dependency, which prevented identity from establishing mTLS. The identity errors were the symptom, not the cause.",
+    "expert_evidence_set": ["src_jira_inc103", "src_pm_inc103"],
+    "true_root_cause": "cert:sess-tls",
+    "expert_reasoning": "Identity depends on the session store; trace the failures to the expired cert on that dependency.",
+    "ground_truth_source": "postmortem-seeded"
+  },
+  {
+    "question_id": "q_own_ranking",
+    "text": "The ranking service is owned by Gita Rao on the Search team (distinct from the search-api owner).",
+    "expert_evidence_set": ["src_wiki_ownership"],
+    "true_root_cause": "person:gita",
+    "expert_reasoning": "Resolve ownership via the owns relation to the accountable person.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_own_identity",
+    "text": "The identity service is owned by Carol Diaz on the Identity team.",
+    "expert_evidence_set": ["src_wiki_ownership"],
+    "true_root_cause": "person:carol",
+    "expert_reasoning": "Resolve ownership via the owns relation.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_dep_checkout",
+    "text": "Checkout depends (transitively) on payments, identity, ledger, the primary postgres database, the session store, and redis.",
+    "expert_evidence_set": ["src_wiki_deps"],
+    "true_root_cause": "",
+    "expert_reasoning": "Enumerate the transitive dependency closure over depends_on edges.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_dep_search",
+    "text": "Search depends (transitively) on the indexer, the ranking service, the events bus, and the warehouse.",
+    "expert_evidence_set": ["src_wiki_deps"],
+    "true_root_cause": "",
+    "expert_reasoning": "Enumerate the transitive dependency closure over depends_on edges.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_dec_backoff",
+    "text": "We chose capped exponential backoff for payment retries to avoid retry storms during partial outages while keeping latency bounded (ADR-003).",
+    "expert_evidence_set": ["src_wiki_adr"],
+    "true_root_cause": "decision:adr-003",
+    "expert_reasoning": "Answer from the governing decision record ADR-003.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_dec_ledger",
+    "text": "We built a separate ledger service for auditability and PCI isolation of money state, rather than embedding it in payments (ADR-002).",
+    "expert_evidence_set": ["src_wiki_adr"],
+    "true_root_cause": "decision:adr-002",
+    "expert_reasoning": "Answer from the governing decision record ADR-002.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_proj_atlas",
+    "text": "Project Atlas is blocked because infrastructure capacity for events-bus mirroring has not been provisioned (MER-160). The slipped milestone is the symptom; the capacity gap is the blocker.",
+    "expert_evidence_set": ["src_proj_atlas"],
+    "true_root_cause": "infra:capacity",
+    "expert_reasoning": "Trace the slipped milestone to the blocking ticket, and the ticket to the unmet infra-capacity dependency.",
+    "ground_truth_source": "separate-author-pass"
+  },
+  {
+    "question_id": "q_proj_ledger2",
+    "text": "Project Ledger 2.0 is blocked on the security-review approval gate (the same compliance sign-off that holds release 1.9).",
+    "expert_evidence_set": ["src_proj_ledger2"],
+    "true_root_cause": "gate:secrev",
+    "expert_reasoning": "Trace the stalled GA milestone to the unmet security-review approval gate.",
+    "ground_truth_source": "separate-author-pass"
+  }
+]

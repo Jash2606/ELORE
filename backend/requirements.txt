@@ -1,0 +1,12 @@
+# ELORE backend — core
+numpy>=1.26
+pydantic>=2.6
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27          # FastAPI TestClient + optional clients
+pytest>=8.0
+anthropic>=0.40      # real Claude LLM adapter (used when CLAUDE_API / ANTHROPIC_API_KEY is set)
+python-dotenv>=1.0   # loads CLAUDE_API from backend/.env
+
+# OPTIONAL (imported lazily; not needed to run offline):
+#   sentence-transformers       -> real local embeddings     (set ELORE_EMBED=sbert)
