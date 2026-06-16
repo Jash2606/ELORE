@@ -21,39 +21,81 @@ ELORE fixes this in two ways:
 
 **Requirements:** Python 3.11+, Node 18+
 
+### Step 1 — Backend setup
+
 ```bash
-# 1. Clone / unzip the project
-cd ELORE/
+cd /backend
 
-# 2. Backend
-cd backend
+# Create and activate virtual environment
+python -m venv .venv
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# Windows (CMD)
+.venv\Scripts\activate.bat
+# Mac / Linux
+source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
-uvicorn elore.views.api:app --reload --port 8000
-# The database seeds automatically on first run — no extra step needed.
+```
 
-# 3. Frontend (new terminal)
+### Step 2 — (Optional) Enable real LLM
+
+Skip this to run fully offline — all features work without an API key.
+
+```bash
+# Windows
+copy .env.example .env
+# Mac / Linux
+cp .env.example .env
+```
+
+Open `.env` and set:
+```
+ELORE_LLM=claude
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Without this, the engine uses a deterministic stub LLM and hash embedder. All 31 tests pass with zero API calls. The only metric that requires a real LLM is Answer Similarity.
+
+### Step 3 — Start the backend
+
+```bash
+# Inside backend/ with .venv active
+uvicorn elore.views.api:app --reload --port 8000
+```
+
+### Step 4 — Start the frontend (new terminal)
+
+```bash
 cd frontend
+
 npm install
 npm run dev
 # Opens at http://localhost:5174
 ```
 
-**Optional — enable real LLM for gap reasoning and similarity scoring:**
+### Step 5 — (Optional) Run tests
 
 ```bash
-export ELORE_LLM=claude
-export ANTHROPIC_API_KEY=sk-ant-...
-```
-
-Without this, the engine runs entirely **offline** using a deterministic stub LLM and FNV hash embedder. All 31 tests pass with zero API calls.
-
-**Run tests:**
-
-```bash
-cd backend
+# Inside backend/ with .venv active
 pytest tests/ -v
-# 31 tests · ~1 s · no API key needed
+# Expected: 31 passed in ~1 s
 ```
+
+### Quick reference
+
+| | Command | Directory |
+|-|---------|-----------|
+| Activate venv | `.venv\Scripts\Activate.ps1` | `backend/` |
+| Start backend | `uvicorn elore.views.api:app --reload --port 8000` | `backend/` |
+| Start frontend | `npm run dev` | `frontend/` |
+| Run tests | `pytest tests/ -v` | `backend/` |
+| API docs | http://127.0.0.1:8000/docs | browser |
+| UI | http://localhost:5174 | browser |
+
+> Both terminals must stay open — one for the backend, one for the frontend.
 
 ---
 
